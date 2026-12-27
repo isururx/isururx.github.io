@@ -1,127 +1,18 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- AFRAME -->
-  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-
-  <!-- LOOK AT -->
-  <script src="https://unpkg.com/aframe-look-at-component@1.0.0/dist/aframe-look-at-component.min.js"></script>
-
-  <!-- AR.js -->
-  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
-
-  <style>
-    html, body {
-      margin: 0;
-      overflow: hidden;
-      width: 100%;
-      height: 100%;
-      background: black;
-    }
-
-    canvas {
-      position: fixed !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      top: 0;
-      left: 0;
-    }
-
-    #start-btn {
-      position: fixed;
-      z-index: 999;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      padding: 15px 25px;
-      font-size: 18px;
-      background: #00c853;
-      color: white;
-      border: none;
-      border-radius: 10px;
-    }
-  </style>
-</head>
-
-<body>
-
-<!-- START BUTTON (IMPORTANT for mobile camera) -->
-<button id="start-btn">Start Campus AR 🚀</button>
-
-<a-scene
-  id="scene"
-  vr-mode-ui="enabled: false"
-  renderer="logarithmicDepthBuffer: true;"
-  arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false;"
->
-
-  <!-- 📦 3D MODEL -->
-  <a-entity
-    id="model"
-    gps-entity-place="latitude: 6.830422; longitude: 80.030953;"
-    gltf-model="model.glb"
-    scale="3 3 3"
-    position="0 1 0"
-    look-at="[gps-camera]"
-    visible="false"
-
-    animation__rotate="property: rotation; to: 0 360 0; loop: true; dur: 6000"
-    animation__float="property: position; dir: alternate; dur: 2500; to: 0 2 0; loop: true"
-
-    distance-hide
-  ></a-entity>
-
-  <!-- 🏷️ LABEL -->
-  <a-text
-    gps-entity-place="latitude: 6.830156; longitude: 80.030700;"
-    value="Library 📚"
-    look-at="[gps-camera]"
-    scale="50 50 50"
-    position="0 4 0"
-    color="yellow"
-    visible="false"
-    id="label"
-  ></a-text>
-
-  <!-- 📷 CAMERA -->
-  <a-camera gps-camera rotation-reader></a-camera>
-
-</a-scene>
-
-<script>
-/* START AR BUTTON */
-document.querySelector("#start-btn").addEventListener("click", () => {
-  document.querySelector("#start-btn").style.display = "none";
-
-  // show objects after start
-  document.querySelector("#model").setAttribute("visible", true);
-  document.querySelector("#label").setAttribute("visible", true);
-});
-
-/* DISTANCE CONTROL */
-AFRAME.registerComponent('distance-hide', {
-  init: function () {
-    this.camera = document.querySelector('[gps-camera]');
-  },
-  tick: function () {
-    if (!this.camera) return;
-
-    const camPos = this.camera.getAttribute('position');
-    const objPos = this.el.getAttribute('position');
-
-    if (!camPos || !objPos) return;
-
-    const dx = camPos.x - objPos.x;
-    const dz = camPos.z - objPos.z;
-    const distance = Math.sqrt(dx * dx + dz * dz);
-
-    // show only within 50 meters
-    this.el.setAttribute('visible', distance < 50);
-  }
-});
-</script>
-
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071020"><meta name="description" content="Isuru Dilshan — software engineer, AI builder and ICT undergraduate at the University of Colombo."><title>Isuru Dilshan — Building beyond the expected</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06101f;--panel:#0d1a2c;--line:#24405f;--blue:#27baff;--cyan:#5ee8ff;--text:#f1f6ff;--muted:#a8b8cc;--mono:'DM Mono',monospace;--display:'Space Grotesk',sans-serif;--body:'Manrope',sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 15%,#122e53 0,transparent 35%),var(--bg);color:var(--text);font-family:var(--body)}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}nav{position:sticky;top:0;z-index:9;background:#06101fe8;backdrop-filter:blur(16px);border-bottom:1px solid #24405f}nav .bar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font:700 21px var(--display);letter-spacing:-1px}.logo b{color:var(--blue);font-style:italic;font-size:27px;margin-right:9px}.links{display:flex;gap:28px;color:#d4dfef;font-size:13px}.links a:hover,.muted-link:hover{color:var(--cyan)}.pill{border:1px solid #278ec7;border-radius:999px;padding:10px 17px;color:var(--cyan);font:11px var(--mono)}.hero{min-height:690px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:32px;padding:70px 0 85px}.eyebrow,.kicker{font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--cyan)}h1{font:700 clamp(48px,6vw,78px)/.98 var(--display);letter-spacing:-.07em;margin:22px 0}.accent{color:var(--blue)}.intro{max-width:520px;color:var(--muted);line-height:1.8;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.btn{padding:14px 19px;border-radius:5px;background:linear-gradient(100deg,#18b7ef,#176bf2);font:600 12px var(--mono);box-shadow:0 12px 35px #008de533}.btn.alt{background:transparent;border:1px solid #42617f;box-shadow:none}.stats{display:flex;gap:25px;margin-top:40px}.stat{border-left:1px solid var(--line);padding-left:14px}.stat strong{display:block;font:700 20px var(--display)}.stat span{font-size:10px;color:var(--muted)}.scene{position:relative}.scene:before{content:'';position:absolute;inset:-24px;border:1px solid #2b8cba55;border-radius:50%;transform:rotate(-12deg) scaleY(.55)}.scene img{width:100%;aspect-ratio:1.28;object-fit:cover;border:1px solid #39729a;border-radius:12px;box-shadow:0 25px 90px #0009;position:relative}.scene:after{content:'AI × SOFTWARE  /  ALWAYS BUILDING';position:absolute;bottom:18px;left:18px;background:#06101fe8;padding:10px 13px;border:1px solid #3d83ac;border-radius:4px;font:10px var(--mono);color:var(--cyan)}section{padding:70px 0;border-top:1px solid #1b3049}.head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}h2{font:600 clamp(34px,4vw,48px)/1.05 var(--display);letter-spacing:-.05em;margin:12px 0}.sub{color:var(--muted);max-width:450px;font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{border:1px solid #2b4666;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#12243a,#0a1424);transition:.25s}.card:hover{transform:translateY(-5px);border-color:var(--blue)}.art{height:145px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 70% 20%,#1678a9,#101b35 65%)}.art:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#081321b8)}.art span{z-index:1;font:700 26px var(--display);letter-spacing:-.05em}.card:nth-child(2) .art{background:radial-gradient(circle at 70% 20%,#7445c9,#10152f 65%)}.card:nth-child(3) .art{background:radial-gradient(circle at 70% 20%,#218c79,#101c2a 65%)}.card:nth-child(4) .art{background:radial-gradient(circle at 70% 20%,#b65b31,#1b1729 65%)}.body{padding:19px}.body h3{font:600 17px var(--display);margin:0 0 9px}.body p{font-size:12px;color:var(--muted);line-height:1.65;min-height:78px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{border:1px solid #314c69;background:#172941;padding:5px 9px;border-radius:30px;font:9px var(--mono);color:#c5d7eb}.body a{display:inline-block;margin-top:18px;color:var(--cyan);font:10px var(--mono)}.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skill{padding:22px;border:1px solid var(--line);border-radius:8px;background:#0b192a}.skill b{font:600 15px var(--display)}.skill p{font-size:12px;color:var(--muted);line-height:1.6}.journey{display:grid;grid-template-columns:1fr 1fr;gap:18px}.journey div{padding:22px;border-left:2px solid var(--blue);background:#0c1929}.journey small{font:10px var(--mono);color:var(--cyan)}.journey p{color:var(--muted);font-size:13px;line-height:1.6}.contact{padding:45px;border:1px solid #2c5878;border-radius:12px;background:radial-gradient(ellipse at 90% 0,#154b72,#0b1b2d 55%)}.contact p{color:var(--muted)}footer{padding:25px 0;color:#8496ad;font:10px var(--mono);display:flex;justify-content:space-between;gap:20px}@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:50px}.scene{max-width:720px}.grid{grid-template-columns:repeat(2,1fr)}.skills{grid-template-columns:repeat(2,1fr)}.links{gap:14px}}@media(max-width:600px){.wrap{width:calc(100% - 30px)}nav .bar{height:62px}.links{display:none}.hero{min-height:auto;padding:55px 0 65px}.stats{gap:12px}.stat strong{font-size:16px}.grid,.skills,.journey{grid-template-columns:1fr}.head{display:block}.contact{padding:28px}footer{display:block;line-height:2.1}}
+</style></head><body>
+<nav><div class="wrap bar"><a class="logo" href="#top"><b>iD</b> ISURU DILSHAN</a><div class="links"><a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div><a class="pill" href="#contact">LET'S TALK ↗</a></div></nav>
+<main id="top"><header class="wrap hero"><div><div class="eyebrow">HELLO WORLD(); &nbsp; / &nbsp; SRI LANKA</div><h1>Ideas into<br><span class="accent">things that</span><br>matter.</h1><p class="intro">I'm Isuru Dilshan — a software developer and ICT undergraduate at the University of Colombo, Faculty of Technology. I build real-world products across web development, AI-powered tools, cloud infrastructure and creative technology. Curious by default. Building by choice.</p><div class="actions"><a class="btn" href="#work">EXPLORE MY WORK ↘</a><a class="btn alt" href="https://github.com/isururx" target="_blank">GITHUB ↗</a></div><div class="stats"><div class="stat"><strong>BICT</strong><span>University of Colombo</span></div><div class="stat"><strong>AI ×</strong><span>Creative computing</span></div><div class="stat"><strong>10+</strong><span>Projects & experiments</span></div></div></div><div class="scene"><img src="assets/hero.webp" alt="AI-generated cinematic portrait of Isuru in a developer studio"></div></header>
+<section id="about"><div class="wrap"><div class="kicker">01 / ABOUT</div><div class="head"><h2>Curiosity is my<br>favourite tool.</h2><p class="sub">Part engineer, part experimenter. I enjoy the messy middle between “what if?” and “it works.”</p></div><p class="intro">My interests move across the stack: backend architecture, databases, interactive interfaces, cloud infrastructure, AI and generative media. I learn by building, testing, breaking things, and improving them.</p></div></section>
+<section id="work"><div class="wrap"><div class="kicker">02 / SELECTED WORK</div><div class="head"><h2>Things I've been<br>bringing to life.</h2><p class="sub">A selection of projects exploring practical software, AI workflows and product thinking.</p></div><div class="grid">
+<article class="card"><div class="art"><span>TEE / AGRI-TECH</span></div><div class="body"><h3>Tea Estate Engine</h3><p>A hybrid mobile and web system for tea estate operations, including inventory, plantation records, treatment recommendations and analytics.</p><div class="tags"><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>ML</span></div><a href="https://github.com/isururx/TEE" target="_blank">VIEW PROJECT ↗</a></div></article>
+<article class="card"><div class="art"><span>VID / AI VIDEO</span></div><div class="body"><h3>VidStudio</h3><p>An AI video creation workspace exploring LTX, ComfyUI, GPU orchestration and practical production pipelines.</p><div class="tags"><span>Python</span><span>LTX</span><span>ComfyUI</span><span>Vast.ai</span></div><a href="https://github.com/isururx/vidstudio" target="_blank">VIEW PROJECT ↗</a></div></article>
+<article class="card"><div class="art"><span>BEACON / WEB</span></div><div class="body"><h3>Colombo Beacon</h3><p>A community platform with member management, approval workflows, feature permissions and a modern web experience.</p><div class="tags"><span>Next.js</span><span>FastAPI</span><span>Supabase</span><span>RBAC</span></div><a href="https://github.com/isururx/Beacon-Web" target="_blank">VIEW PROJECT ↗</a></div></article>
+<article class="card"><div class="art"><span>REELS / GEN AI</span></div><div class="body"><h3>AI Reel Factory</h3><p>An automated short-form video pipeline connecting LLM scripting, GPU video generation, cloud storage and social publishing.</p><div class="tags"><span>Gemini</span><span>Python</span><span>R2</span><span>Meta API</span></div><a href="https://github.com/isururx/ai-reel-factory" target="_blank">VIEW PROJECT ↗</a></div></article>
+</div></div></section>
+<section id="skills"><div class="wrap"><div class="kicker">03 / TOOLKIT</div><div class="head"><h2>Building across<br>the stack.</h2><p class="sub">A growing toolkit for turning ideas into reliable, useful products.</p></div><div class="skills"><div class="skill"><b>Full-stack development</b><p>React, Next.js, FastAPI, Python, Java, REST APIs and responsive interfaces.</p></div><div class="skill"><b>AI & machine learning</b><p>LLM integrations, Gemini, generative media, model workflows and experimentation.</p></div><div class="skill"><b>Cloud & DevOps</b><p>Supabase, PostgreSQL, Cloudflare R2, Docker, CI/CD and GPU infrastructure.</p></div><div class="skill"><b>Product engineering</b><p>System design, database modelling, testing, access control and iterative delivery.</p></div></div></div></section>
+<section id="journey"><div class="wrap"><div class="kicker">04 / THE ROAD SO FAR</div><div class="head"><h2>Learning by doing.</h2><p class="sub">The journey is still being written — one experiment and shipped feature at a time.</p></div><div class="journey"><div><small>EDUCATION / NOW</small><h3>University of Colombo</h3><p>Bachelor of Information and Communication Technology (BICT), Faculty of Technology.</p></div><div><small>FOCUS / CURRENT</small><h3>AI-powered products</h3><p>Exploring generative video, cloud deployment, scalable backend systems and creative software.</p></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div class="kicker">05 / LET'S CONNECT</div><h2>Have an interesting<br>problem to solve?</h2><p>I'm always interested in learning, building and collaborating on meaningful technology.</p><div class="actions"><a class="btn" href="https://github.com/isururx" target="_blank">GITHUB ↗</a><a class="btn alt" href="https://www.linkedin.com/in/" target="_blank">LINKEDIN ↗</a></div></div></div></section></main>
+<footer class="wrap"><span>© 2026 ISURU DILSHAN · BUILT WITH CURIOSITY</span><span>HTML · CSS · JAVASCRIPT · AI IMAGINATION</span></footer></body></html>
