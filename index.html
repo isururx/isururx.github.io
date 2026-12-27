@@ -203,6 +203,83 @@ footer{padding-top:16px;padding-bottom:32px}
 #face .me{transform:none!important;translate:-50% 0!important;}
 #face .word{transform:none!important;translate:-50% 0!important;}
 
+
+
+/* MOBILE LAYOUT REPAIR: stack hero content and portrait in normal document flow. */
+@media (max-width: 850px) {
+  .hero { min-height: 0 !important; height: auto; overflow: hidden; }
+  .hero > .wrap {
+    width: 100%; min-height: 0 !important; height: auto;
+    display: flex !important; flex-direction: column; align-items: center;
+    justify-content: flex-start; gap: 26px;
+    padding: 112px 22px 54px !important;
+  }
+  .hero .wrap > .intro-text {
+    order: 1; width: 100%; max-width: 620px !important;
+    align-self: stretch; text-align: center;
+  }
+  .hero .wrap > .intro-text h1 { font-size: clamp(2.15rem, 8.5vw, 4rem); line-height: 1.12; }
+  .hero .wrap > .intro-text p { margin-left: auto; margin-right: auto; }
+  .hero .wrap > .intro-text .btn { display: inline-flex; margin: 8px 5px 0; }
+  .hero #face {
+    order: 2; position: relative !important; inset: auto !important;
+    right: auto !important; bottom: auto !important; top: auto !important;
+    translate: none !important; transform: none !important;
+    width: min(88vw, 370px) !important; max-width: 370px !important;
+    height: auto; aspect-ratio: 1 / 1; flex: 0 0 auto;
+    align-self: center; margin: 0 auto;
+  }
+  #face .word {
+    top: 8% !important; left: 50% !important; width: 100%;
+    font-size: clamp(2.6rem, 12vw, 4.4rem) !important;
+    line-height: .9; letter-spacing: -.075em; text-align: center;
+    white-space: nowrap; translate: -50% 0 !important;
+  }
+  #face .me { left: 50% !important; bottom: 0 !important; width: 88% !important;
+    height: 82% !important; object-fit: contain; object-position: center bottom;
+    translate: -50% 0 !important; }
+  #face .ring { left: 0; width: 100%; }
+  #face .chip { font-size: .78rem; padding: 5px 10px; }
+}
+@media (max-width: 420px) {
+  .hero > .wrap { padding: 100px 17px 42px !important; gap: 20px; }
+  .hero .wrap > .intro-text h1 { font-size: clamp(2rem, 9vw, 2.7rem); }
+  #face { width: min(92vw, 340px) !important; }
+  #face .word { font-size: clamp(2.35rem, 11.5vw, 3.3rem) !important; }
+}
+
+
+/* MOBILE HERO ORDER: portrait first, all introduction text below it. */
+@media (max-width: 850px) {
+  .hero > .wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    padding-top: 96px !important;
+  }
+  .hero #face {
+    order: 1 !important;
+    margin: 0 auto !important;
+    align-self: center !important;
+    flex-shrink: 0 !important;
+  }
+  .hero .wrap > .intro-text {
+    order: 2 !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    text-align: center !important;
+    align-self: center !important;
+  }
+  .hero .wrap > .intro-text h1,
+  .hero .wrap > .intro-text p { text-align: center !important; }
+}
+@media (max-width: 420px) {
+  .hero > .wrap { padding-top: 88px !important; gap: 14px !important; }
+  .hero #face { width: min(90vw, 340px) !important; }
+}
+
 </style></head><body>
 <div id="intro" aria-hidden="true"><i class="half top"></i><i class="half bot"></i><div class="core"><svg viewBox="0 0 120 120"><defs><linearGradient id="ig"><stop stop-color="#5ff2d0"/><stop offset="1" stop-color="#4f5dff"/></linearGradient></defs><circle cx="60" cy="60" r="54"/><text x="60" y="75">iD</text></svg><div class="name"><span style="--i:0">I</span><span style="--i:1">S</span><span style="--i:2">U</span><span style="--i:3">R</span><span style="--i:4">U</span><span style="--i:5">&nbsp;</span><span style="--i:6">D</span><span style="--i:7">I</span><span style="--i:8">L</span><span style="--i:9">S</span><span style="--i:10">H</span><span style="--i:11">A</span><span style="--i:12">N</span></div><div class="load"><i></i></div><b id="pct">0%</b></div></div>
 <div id="bar"></div><div id="glow" aria-hidden="true"></div>
